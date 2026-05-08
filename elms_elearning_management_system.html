@@ -1,0 +1,1151 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0f1f3d;--navy2:#1a3260;--gold:#e8a020;--gold2:#f5b940;
+  --accent:#2563d4;--light:#f4f6fb;--white:#ffffff;--muted:#6b7a99;
+  --danger:#dc2626;--success:#16a34a;--border:rgba(15,31,61,0.12);
+  --card-bg:#ffffff;--page-bg:#f0f3fa;--text:#0f1f3d;--text2:#4a5578;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--page-bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.page{display:none;flex-direction:column;min-height:100vh;animation:fadeIn .3s ease}
+.page.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAVBAR */
+nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(15,31,61,.3)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--navy)}
+.logo-text{color:#fff;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;letter-spacing:.3px}
+.logo-text span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-btn{background:none;border:none;color:rgba(255,255,255,.8);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:400;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.12);color:#fff}
+.nav-cta{background:var(--gold);color:var(--navy)!important;font-weight:600;border-radius:6px;padding:8px 16px;margin-left:8px}
+.nav-cta:hover{background:var(--gold2);color:var(--navy)!important}
+.user-badge{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy)}
+.logout-btn{background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.8);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;margin-left:8px;transition:all .2s}
+.logout-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1e3a8a 100%);padding:80px 2rem 100px;position:relative;overflow:hidden;flex:none}
+.hero::before{content:'';position:absolute;top:-60px;right:-80px;width:400px;height:400px;border-radius:50%;background:rgba(232,160,32,.08);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(37,99,212,.15);pointer-events:none}
+.hero-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-block;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.4);color:var(--gold2);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:18px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 36px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--navy);border:none;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:13px 28px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+/* STATS BAR */
+.stats-bar{background:#fff;padding:28px 2rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-num{font-size:28px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* SECTION */
+.section{padding:64px 2rem;max-width:960px;margin:0 auto;width:100%}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.section-header p{color:var(--text2);font-size:16px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+
+/* FEATURE CARDS */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.feature-card{background:#fff;border-radius:12px;padding:28px 20px;border:1px solid var(--border);cursor:pointer;transition:all .25s;text-align:center}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(15,31,61,.1);border-color:var(--accent)}
+.feat-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px}
+.feat-icon.blue{background:#eff6ff}
+.feat-icon.amber{background:#fffbeb}
+.feat-icon.green{background:#f0fdf4}
+.feat-icon.purple{background:#f5f3ff}
+.feature-card h3{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.feature-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* SUBJECT CARDS */
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.subj-card{background:#fff;border-radius:10px;padding:20px;border:1px solid var(--border);cursor:pointer;transition:all .2s;text-align:center}
+.subj-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(37,99,212,.1)}
+.subj-num{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.subj-name{font-size:15px;font-weight:600;color:var(--navy);margin-top:4px}
+.subj-badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:100px;margin-top:8px}
+.subj-badge.blue{background:#eff6ff;color:#1d4ed8}
+.subj-badge.green{background:#f0fdf4;color:#15803d}
+
+/* LECTURE CARDS */
+.lectures-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.lecture-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:all .25s}
+.lecture-card:hover{box-shadow:0 8px 24px rgba(15,31,61,.1);transform:translateY(-2px)}
+.lecture-thumb{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);height:130px;display:flex;align-items:center;justify-content:center;position:relative}
+.play-btn{width:48px;height:48px;background:rgba(232,160,32,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:transform .2s}
+.play-btn:hover{transform:scale(1.1)}
+.lecture-meta{padding:16px}
+.lecture-subj{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.8px}
+.lecture-title{font-size:15px;font-weight:600;color:var(--navy);margin:6px 0;line-height:1.4}
+.lecture-info{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+.lecture-teacher{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--muted)}
+.avatar-sm{width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--navy)}
+.watch-btn{width:100%;margin-top:12px;background:var(--navy);color:#fff;border:none;padding:10px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.watch-btn:hover{background:var(--navy2)}
+
+/* MATERIALS */
+.materials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.material-card{background:#fff;border-radius:12px;padding:20px;border:1px solid var(--border);transition:all .2s}
+.material-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.mat-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.mat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mat-icon.pdf{background:#fef2f2}
+.mat-icon.doc{background:#eff6ff}
+.mat-title{font-size:15px;font-weight:600;color:var(--navy);line-height:1.3}
+.mat-subj{font-size:12px;color:var(--accent);font-weight:500;margin-top:3px}
+.mat-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px}
+.mat-footer{display:flex;gap:8px;align-items:center}
+.dl-btn{background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.dl-btn:hover{background:#1d4ed8}
+.quiz-link-btn{background:#fff;color:var(--accent);border:1.5px solid var(--accent);padding:7px 14px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.quiz-link-btn:hover{background:#eff6ff}
+
+/* QUIZ */
+.quiz-container{background:#fff;border-radius:14px;padding:32px;border:1px solid var(--border);max-width:640px;margin:0 auto}
+.quiz-progress{height:5px;background:var(--page-bg);border-radius:100px;margin-bottom:24px;overflow:hidden}
+.quiz-bar{height:5px;background:var(--gold);border-radius:100px;transition:width .4s ease}
+.quiz-q-num{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.quiz-question{font-size:18px;font-weight:600;color:var(--navy);line-height:1.5;margin-bottom:24px;font-family:'Playfair Display',serif}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{background:var(--page-bg);border:1.5px solid transparent;border-radius:10px;padding:14px 18px;cursor:pointer;font-size:15px;color:var(--text);transition:all .2s;display:flex;align-items:center;gap:12px;font-family:'DM Sans',sans-serif}
+.quiz-opt:hover{border-color:var(--accent);background:#eff6ff;color:var(--navy)}
+.quiz-opt.selected{border-color:var(--accent);background:#eff6ff;color:var(--navy);font-weight:500}
+.quiz-opt.correct{border-color:var(--success);background:#f0fdf4;color:#15803d}
+.quiz-opt.wrong{border-color:var(--danger);background:#fef2f2;color:#b91c1c}
+.opt-letter{width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.quiz-next{background:var(--navy);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.quiz-next:hover{background:var(--navy2)}
+.quiz-next:disabled{opacity:.4;cursor:not-allowed}
+.score-card{text-align:center;padding:20px}
+.score-ring{width:120px;height:120px;border-radius:50%;background:var(--page-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;border:4px solid var(--gold)}
+.score-pct{font-size:30px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif}
+.score-lbl{font-size:12px;color:var(--muted)}
+.score-msg{font-size:20px;font-weight:600;color:var(--navy);margin-bottom:8px;font-family:'Playfair Display',serif}
+.score-sub{font-size:14px;color:var(--text2);margin-bottom:24px}
+
+/* AUTH */
+.auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 2rem}
+.auth-card{background:#fff;border-radius:16px;padding:36px;border:1px solid var(--border);width:100%;max-width:420px;box-shadow:0 4px 32px rgba(15,31,61,.08)}
+.auth-card h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.auth-card p{font-size:14px;color:var(--muted);margin-bottom:24px}
+.auth-tabs{display:flex;background:var(--page-bg);border-radius:8px;padding:4px;margin-bottom:24px}
+.auth-tab{flex:1;padding:8px;border:none;background:transparent;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--muted);transition:all .2s}
+.auth-tab.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.form-group input,.form-group select{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);background:#fff;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.role-opt{border:2px solid var(--border);border-radius:10px;padding:16px 12px;cursor:pointer;text-align:center;transition:all .2s}
+.role-opt:hover{border-color:var(--accent)}
+.role-opt.selected{border-color:var(--accent);background:#eff6ff}
+.role-opt .role-icon{font-size:28px;margin-bottom:6px}
+.role-opt .role-name{font-size:13px;font-weight:600;color:var(--navy)}
+.role-opt .role-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.submit-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:13px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:4px}
+.submit-btn:hover{background:var(--navy2)}
+.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
+.auth-switch a{color:var(--accent);cursor:pointer;font-weight:500}
+
+/* DASHBOARD */
+.dash-wrap{flex:1;display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
+.sidebar{background:#fff;border-right:1px solid var(--border);padding:24px 0}
+.sidebar-section{margin-bottom:8px}
+.sidebar-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:8px 20px;margin-bottom:4px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;font-size:14px;color:var(--text2);transition:all .2s;border-right:3px solid transparent}
+.sidebar-item:hover{background:var(--page-bg);color:var(--navy)}
+.sidebar-item.active{background:#eff6ff;color:var(--accent);border-right-color:var(--accent);font-weight:500}
+.sidebar-icon{width:18px;text-align:center;font-size:16px}
+.dash-content{background:var(--page-bg);padding:32px}
+.dash-greeting{margin-bottom:28px}
+.dash-greeting h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy)}
+.dash-greeting p{font-size:14px;color:var(--muted);margin-top:4px}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:28px}
+.dash-stat{background:#fff;border-radius:12px;padding:20px;border:1px solid var(--border)}
+.dash-stat-val{font-size:28px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif}
+.dash-stat-lbl{font-size:13px;color:var(--muted);margin-top:4px}
+.dash-stat-icon{font-size:20px;margin-bottom:8px}
+.dash-section-title{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:16px}
+.recent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:28px}
+.recent-card{background:#fff;border-radius:10px;padding:16px;border:1px solid var(--border)}
+.recent-card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.recent-card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.recent-card h4{font-size:14px;font-weight:600;color:var(--navy)}
+.recent-card p{font-size:12px;color:var(--muted)}
+
+/* TEACHER UPLOAD FORM */
+.upload-form{background:#fff;border-radius:14px;padding:28px;border:1px solid var(--border);max-width:560px}
+.upload-form h3{font-size:18px;font-weight:600;color:var(--navy);margin-bottom:20px;font-family:'Playfair Display',serif}
+.upload-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.upload-tab{padding:8px 16px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .2s}
+.upload-tab.active{border-color:var(--accent);background:#eff6ff;color:var(--accent)}
+.file-drop{border:2px dashed var(--border);border-radius:10px;padding:36px;text-align:center;cursor:pointer;transition:all .2s;background:var(--page-bg)}
+.file-drop:hover{border-color:var(--accent);background:#eff6ff}
+.file-drop-icon{font-size:32px;margin-bottom:8px;color:var(--muted)}
+.file-drop p{font-size:14px;color:var(--muted)}
+.file-drop span{font-size:12px;color:var(--muted);margin-top:4px;display:block}
+
+/* VIDEO PLAYER MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:600px;overflow:hidden;animation:fadeIn .25s ease}
+.modal-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-size:16px;font-weight:600;color:var(--navy)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--navy)}
+.video-player{background:#0f1f3d;height:260px;display:flex;align-items:center;justify-content:center}
+.video-player-inner{text-align:center;color:#fff}
+.big-play{width:72px;height:72px;background:rgba(232,160,32,.85);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;cursor:pointer;transition:transform .2s}
+.big-play:hover{transform:scale(1.08)}
+.modal-body{padding:20px}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;z-index:300;animation:slideUp .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.7);padding:40px 2rem 20px;margin-top:auto}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-bottom:32px}
+.footer-col h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:12px}
+.footer-col p,.footer-col a{font-size:13px;line-height:1.8;display:block;color:rgba(255,255,255,.6);text-decoration:none}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;flex-wrap:gap}
+.social-links{display:flex;gap:10px}
+.social-link{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:background .2s}
+.social-link:hover{background:var(--gold)}
+
+/* SEARCH/FILTER BAR */
+.filter-bar{display:flex;gap:12px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.search-input{flex:1;min-width:200px;padding:10px 16px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:#fff;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.search-input:focus{border-color:var(--accent)}
+.filter-sel{padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;background:#fff;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;color:var(--text)}
+.results-count{font-size:13px;color:var(--muted)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero h1{font-size:30px}
+  .dash-wrap{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .stats-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="logo" onclick="goHome()">
+    <div class="logo-icon">E</div>
+    <div class="logo-text">Edu<span>Learn</span></div>
+  </div>
+  <div id="nav-links-guest" class="nav-links">
+    <button class="nav-btn" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="requireLogin('videos')">Video Lectures</button>
+    <button class="nav-btn" onclick="requireLogin('materials')">Study Material</button>
+    <button class="nav-btn" onclick="requireLogin('quizlist')">Quiz</button>
+    <button class="nav-btn nav-cta" onclick="showPage('auth')">Get Started</button>
+  </div>
+  <div id="nav-links-user" class="nav-links" style="display:none">
+    <button class="nav-btn" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('videos')">Lectures</button>
+    <button class="nav-btn" onclick="showPage('materials')">Materials</button>
+    <button class="nav-btn" onclick="showPage('quizlist')">Quiz</button>
+    <div class="user-badge">
+      <div class="user-avatar" id="nav-avatar">S</div>
+      <span id="nav-name">Student</span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🎓 Pakistan's Leading E-Learning Platform</div>
+      <h1>Learn Smarter,<br>Grow <span>Together</span></h1>
+      <p>Access video lectures, study materials, and interactive quizzes. Built for students and teachers at every level.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('auth')">Get Started Free</button>
+        <button class="btn-outline" onclick="showVideoModal('intro')">▶ Watch Intro</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div><div class="stat-num">4,800+</div><div class="stat-label">Students Enrolled</div></div>
+      <div><div class="stat-num">120+</div><div class="stat-label">Video Lectures</div></div>
+      <div><div class="stat-num">48</div><div class="stat-label">Quizzes Available</div></div>
+      <div><div class="stat-num">18</div><div class="stat-label">Expert Teachers</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">✦ What We Offer</div>
+      <h2>Everything You Need to Excel</h2>
+      <p>A complete learning ecosystem — all in one place</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" onclick="requireLogin('videos')">
+        <div class="feat-icon blue">🎥</div>
+        <h3>Video Lectures</h3>
+        <p>Watch HD lectures by expert teachers, organized by subject with search and filters.</p>
+      </div>
+      <div class="feature-card" onclick="requireLogin('materials')">
+        <div class="feat-icon amber">📚</div>
+        <h3>Study Materials</h3>
+        <p>Download PDFs, notes, and documents. Organized by subject for easy access.</p>
+      </div>
+      <div class="feature-card" onclick="requireLogin('quizlist')">
+        <div class="feat-icon green">📝</div>
+        <h3>Online Quizzes</h3>
+        <p>Test your knowledge with MCQ quizzes. Get instant results and track progress.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('auth')">
+        <div class="feat-icon purple">👨‍🏫</div>
+        <h3>Teacher Dashboard</h3>
+        <p>Upload lectures, create quizzes, and manage content with a powerful dashboard.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <div class="section-header">
+        <div class="tag">✦ Subjects</div>
+        <h2>Browse by Subject</h2>
+        <p>All content organized by discipline</p>
+      </div>
+      <div class="subjects-grid">
+        <div class="subj-card" onclick="requireLogin('videos')">
+          <div style="font-size:32px">💻</div>
+          <div class="subj-name">Programming Fundamentals</div>
+          <span class="subj-badge blue">12 Lectures</span>
+        </div>
+        <div class="subj-card" onclick="requireLogin('videos')">
+          <div style="font-size:32px">🗄️</div>
+          <div class="subj-name">Database Systems</div>
+          <span class="subj-badge green">9 Lectures</span>
+        </div>
+        <div class="subj-card" onclick="requireLogin('videos')">
+          <div style="font-size:32px">🌐</div>
+          <div class="subj-name">Web Development</div>
+          <span class="subj-badge blue">15 Lectures</span>
+        </div>
+        <div class="subj-card" onclick="requireLogin('videos')">
+          <div style="font-size:32px">📡</div>
+          <div class="subj-name">Computer Networks</div>
+          <span class="subj-badge green">8 Lectures</span>
+        </div>
+        <div class="subj-card" onclick="requireLogin('videos')">
+          <div style="font-size:32px">🔐</div>
+          <div class="subj-name">Cybersecurity</div>
+          <span class="subj-badge blue">6 Lectures</span>
+        </div>
+        <div class="subj-card" onclick="requireLogin('videos')">
+          <div style="font-size:32px">🤖</div>
+          <div class="subj-name">Artificial Intelligence</div>
+          <span class="subj-badge green">11 Lectures</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>EduLearn LMS</h4>
+          <p>Pakistan's premier online learning management system for students and teachers.</p>
+          <div class="social-links" style="margin-top:14px">
+            <div class="social-link">f</div>
+            <div class="social-link">t</div>
+            <div class="social-link">in</div>
+            <div class="social-link">yt</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a onclick="requireLogin('videos')">Video Lectures</a>
+          <a onclick="requireLogin('materials')">Study Materials</a>
+          <a onclick="requireLogin('quizlist')">Online Quizzes</a>
+          <a onclick="showPage('auth')">Login / Register</a>
+        </div>
+        <div class="footer-col">
+          <h4>Subjects</h4>
+          <a>Programming Fundamentals</a>
+          <a>Database Systems</a>
+          <a>Web Development</a>
+          <a>Computer Networks</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📍 Faisalabad, Punjab, Pakistan</p>
+          <p>📧 info@edulearn.pk</p>
+          <p>📞 +92 41 555 0100</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EduLearn LMS. All rights reserved.</span>
+        <span>Privacy Policy · Terms of Use</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- AUTH PAGE -->
+<div id="page-auth" class="page" style="flex-direction:column;background:var(--page-bg)">
+  <nav style="display:none"></nav>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2 id="auth-title">Welcome Back</h2>
+      <p id="auth-sub">Sign in to your EduLearn account</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="setAuthMode('login',this)">Login</button>
+        <button class="auth-tab" onclick="setAuthMode('register',this)">Register</button>
+      </div>
+      <div id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" id="login-email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" id="login-pass">
+        </div>
+        <div style="margin-bottom:16px;font-size:13px">
+          <span style="color:var(--muted)">Demo: </span>
+          <span style="color:var(--accent);cursor:pointer;font-weight:500" onclick="fillDemo('student')">Student login</span>
+          &nbsp;·&nbsp;
+          <span style="color:var(--accent);cursor:pointer;font-weight:500" onclick="fillDemo('teacher')">Teacher login</span>
+        </div>
+        <button class="submit-btn" onclick="doLogin()">Sign In →</button>
+      </div>
+      <div id="register-form" style="display:none">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Ahmed Khan" id="reg-name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" id="reg-email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a password" id="reg-pass">
+        </div>
+        <div style="margin-bottom:16px">
+          <label style="font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:8px">Register as</label>
+          <div class="role-selector">
+            <div class="role-opt selected" id="role-student" onclick="selectRole('student')">
+              <div class="role-icon">🎓</div>
+              <div class="role-name">Student</div>
+              <div class="role-desc">Access learning content</div>
+            </div>
+            <div class="role-opt" id="role-teacher" onclick="selectRole('teacher')">
+              <div class="role-icon">👨‍🏫</div>
+              <div class="role-name">Teacher</div>
+              <div class="role-desc">Upload & manage content</div>
+            </div>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="doRegister()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO LECTURES PAGE -->
+<div id="page-videos" class="page" style="flex-direction:column">
+  <div style="background:var(--navy);padding:48px 2rem 40px;flex:none">
+    <div style="max-width:900px;margin:0 auto">
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">📹 Content Library</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:8px">Video Lectures</h1>
+      <p style="color:rgba(255,255,255,.6);font-size:15px">Learn from expert teachers across all subjects</p>
+    </div>
+  </div>
+  <div style="background:var(--page-bg);flex:1;padding:36px 2rem">
+    <div style="max-width:960px;margin:0 auto">
+      <div class="filter-bar">
+        <input class="search-input" placeholder="🔍 Search lectures..." id="vid-search" oninput="filterLectures()">
+        <select class="filter-sel" id="vid-filter" onchange="filterLectures()">
+          <option value="">All Subjects</option>
+          <option>Programming Fundamentals</option>
+          <option>Database Systems</option>
+          <option>Web Development</option>
+          <option>Computer Networks</option>
+          <option>Cybersecurity</option>
+          <option>Artificial Intelligence</option>
+        </select>
+        <span class="results-count" id="vid-count">6 lectures</span>
+      </div>
+      <div class="lectures-grid" id="lectures-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDY MATERIALS PAGE -->
+<div id="page-materials" class="page" style="flex-direction:column">
+  <div style="background:var(--navy);padding:48px 2rem 40px;flex:none">
+    <div style="max-width:900px;margin:0 auto">
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">📚 Resources</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:8px">Study Materials</h1>
+      <p style="color:rgba(255,255,255,.6);font-size:15px">Download notes, PDFs and reference documents</p>
+    </div>
+  </div>
+  <div style="background:var(--page-bg);flex:1;padding:36px 2rem">
+    <div style="max-width:960px;margin:0 auto">
+      <div class="filter-bar">
+        <input class="search-input" placeholder="🔍 Search materials..." id="mat-search" oninput="filterMaterials()">
+        <select class="filter-sel" id="mat-filter" onchange="filterMaterials()">
+          <option value="">All Subjects</option>
+          <option>Programming Fundamentals</option>
+          <option>Database Systems</option>
+          <option>Web Development</option>
+          <option>Computer Networks</option>
+        </select>
+        <span class="results-count" id="mat-count">6 materials</span>
+      </div>
+      <div class="materials-grid" id="materials-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ LIST PAGE -->
+<div id="page-quizlist" class="page" style="flex-direction:column">
+  <div style="background:var(--navy);padding:48px 2rem 40px;flex:none">
+    <div style="max-width:900px;margin:0 auto">
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">📝 Assessments</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:8px">Online Quizzes</h1>
+      <p style="color:rgba(255,255,255,.6);font-size:15px">Test your knowledge and get instant results</p>
+    </div>
+  </div>
+  <div style="background:var(--page-bg);flex:1;padding:36px 2rem">
+    <div style="max-width:760px;margin:0 auto">
+      <div id="quizlist-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ ATTEMPT PAGE -->
+<div id="page-quiz" class="page" style="flex-direction:column">
+  <div style="background:var(--navy);padding:32px 2rem 28px;flex:none">
+    <div style="max-width:640px;margin:0 auto">
+      <div id="quiz-subj-label" style="font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Quiz</div>
+      <h2 id="quiz-title-header" style="font-family:'Playfair Display',serif;font-size:24px;color:#fff;font-weight:700"></h2>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:16px;font-size:13px;color:rgba(255,255,255,.6)">
+        <span>⏱ <span id="quiz-timer">10:00</span></span>
+        <span id="quiz-progress-label">Question 1 of 5</span>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--page-bg);flex:1;padding:36px 2rem">
+    <div style="max-width:640px;margin:0 auto" id="quiz-area"></div>
+  </div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="page-student-dash" class="page" style="flex-direction:column">
+  <div class="dash-wrap">
+    <aside class="sidebar">
+      <div style="padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:12px">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:8px" id="s-avatar">S</div>
+        <div style="font-size:14px;font-weight:600;color:var(--navy)" id="s-name">Student</div>
+        <div style="font-size:12px;color:var(--accent)">Student</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <div class="sidebar-item active" onclick="sDash('overview')"><span class="sidebar-icon">🏠</span> Overview</div>
+        <div class="sidebar-item" onclick="showPage('videos')"><span class="sidebar-icon">🎥</span> Video Lectures</div>
+        <div class="sidebar-item" onclick="showPage('materials')"><span class="sidebar-icon">📚</span> Study Materials</div>
+        <div class="sidebar-item" onclick="showPage('quizlist')"><span class="sidebar-icon">📝</span> Take a Quiz</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <div class="sidebar-item" onclick="logout()"><span class="sidebar-icon">🚪</span> Logout</div>
+      </div>
+    </aside>
+    <div class="dash-content">
+      <div class="dash-greeting">
+        <h2>Good day, <span id="s-greeting-name">Student</span>! 👋</h2>
+        <p>Here's your learning overview</p>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat">
+          <div class="dash-stat-icon">🎥</div>
+          <div class="dash-stat-val">6</div>
+          <div class="dash-stat-lbl">Lectures Available</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-icon">📄</div>
+          <div class="dash-stat-val">6</div>
+          <div class="dash-stat-lbl">Study Materials</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-icon">📝</div>
+          <div class="dash-stat-val">4</div>
+          <div class="dash-stat-lbl">Quizzes Available</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-icon">⭐</div>
+          <div class="dash-stat-val" id="s-score">—</div>
+          <div class="dash-stat-lbl">Last Quiz Score</div>
+        </div>
+      </div>
+      <div class="dash-section-title">Quick Access</div>
+      <div class="recent-grid">
+        <div class="recent-card" onclick="showPage('videos')" style="cursor:pointer">
+          <div class="recent-card-top">
+            <div class="recent-card-icon" style="background:#eff6ff">🎥</div>
+            <div><h4>Watch Lectures</h4><p>6 lectures available</p></div>
+          </div>
+          <div style="font-size:13px;color:var(--text2)">Browse subject-wise video content from your teachers.</div>
+        </div>
+        <div class="recent-card" onclick="showPage('quizlist')" style="cursor:pointer">
+          <div class="recent-card-top">
+            <div class="recent-card-icon" style="background:#f0fdf4">📝</div>
+            <div><h4>Take a Quiz</h4><p>4 quizzes ready</p></div>
+          </div>
+          <div style="font-size:13px;color:var(--text2)">Test your knowledge and get your score instantly.</div>
+        </div>
+        <div class="recent-card" onclick="showPage('materials')" style="cursor:pointer">
+          <div class="recent-card-top">
+            <div class="recent-card-icon" style="background:#fffbeb">📚</div>
+            <div><h4>Download Notes</h4><p>PDFs & documents</p></div>
+          </div>
+          <div style="font-size:13px;color:var(--text2)">Access and download study materials for all subjects.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER DASHBOARD -->
+<div id="page-teacher-dash" class="page" style="flex-direction:column">
+  <div class="dash-wrap">
+    <aside class="sidebar">
+      <div style="padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:12px">
+        <div style="width:48px;height:48px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:var(--accent);margin-bottom:8px" id="t-avatar">T</div>
+        <div style="font-size:14px;font-weight:600;color:var(--navy)" id="t-name">Teacher</div>
+        <div style="font-size:12px;color:var(--accent)">Teacher</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Dashboard</div>
+        <div class="sidebar-item active" onclick="tDash('overview',this)"><span class="sidebar-icon">🏠</span> Overview</div>
+        <div class="sidebar-item" onclick="tDash('upload-video',this)"><span class="sidebar-icon">🎥</span> Upload Lecture</div>
+        <div class="sidebar-item" onclick="tDash('upload-material',this)"><span class="sidebar-icon">📚</span> Upload Material</div>
+        <div class="sidebar-item" onclick="tDash('create-quiz',this)"><span class="sidebar-icon">📝</span> Create Quiz</div>
+        <div class="sidebar-item" onclick="tDash('manage',this)"><span class="sidebar-icon">📋</span> Manage Content</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <div class="sidebar-item" onclick="logout()"><span class="sidebar-icon">🚪</span> Logout</div>
+      </div>
+    </aside>
+    <div class="dash-content" id="teacher-main">
+      <!-- dynamically filled -->
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal" style="display:none">
+  <div class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Lecture Title</h3>
+        <button class="modal-close" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div class="video-player">
+        <div class="video-player-inner">
+          <div class="big-play" onclick="toast('▶ Video playing...')">▶</div>
+          <div style="font-size:14px;opacity:.7" id="modal-teacher"></div>
+          <div style="font-size:12px;opacity:.5;margin-top:4px" id="modal-date"></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px" id="modal-subj"></div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.6" id="modal-desc"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LECTURES=[
+  {id:1,title:'Introduction to Python Programming',subject:'Programming Fundamentals',teacher:'Dr. Asim Riaz',date:'Apr 10, 2026',desc:'Core concepts of Python including variables, loops, functions and OOP fundamentals.',duration:'52 min'},
+  {id:2,title:'SQL Queries & Joins',subject:'Database Systems',teacher:'Prof. Nadia Iqbal',date:'Apr 14, 2026',desc:'Learn SELECT, JOIN, GROUP BY and advanced SQL query techniques.',duration:'45 min'},
+  {id:3,title:'HTML5 & CSS3 Mastery',subject:'Web Development',teacher:'Mr. Usman Tariq',date:'Apr 16, 2026',desc:'Build responsive websites using modern HTML5 semantics and CSS3 features.',duration:'60 min'},
+  {id:4,title:'TCP/IP Protocol Suite',subject:'Computer Networks',teacher:'Dr. Asim Riaz',date:'Apr 20, 2026',desc:'Deep dive into TCP/IP layers, addressing, and data transmission.',duration:'48 min'},
+  {id:5,title:'Encryption & Public Key Infrastructure',subject:'Cybersecurity',teacher:'Prof. Nadia Iqbal',date:'Apr 22, 2026',desc:'Understand symmetric and asymmetric encryption, PKI and digital certificates.',duration:'55 min'},
+  {id:6,title:'Machine Learning Fundamentals',subject:'Artificial Intelligence',teacher:'Mr. Usman Tariq',date:'Apr 25, 2026',desc:'Supervised, unsupervised learning, neural networks and real-world AI applications.',duration:'68 min'},
+];
+const MATERIALS=[
+  {id:1,title:'Python Cheat Sheet',subject:'Programming Fundamentals',type:'PDF',desc:'Complete reference for Python syntax, built-in functions and standard libraries.',hasQuiz:true},
+  {id:2,title:'Database Design Notes',subject:'Database Systems',type:'PDF',desc:'ER diagrams, normalization forms, relational algebra and SQL schema design.',hasQuiz:true},
+  {id:3,title:'JavaScript ES6 Guide',subject:'Web Development',type:'DOC',desc:'Modern JS features: arrow functions, destructuring, promises, async/await.',hasQuiz:false},
+  {id:4,title:'OSI Model Reference',subject:'Computer Networks',type:'PDF',desc:'Seven-layer OSI model with protocols, devices and function of each layer.',hasQuiz:true},
+  {id:5,title:'Bootstrap 5 Components',subject:'Web Development',type:'PDF',desc:'Grid system, utilities, components and customization techniques for Bootstrap 5.',hasQuiz:false},
+  {id:6,title:'SQL Exercises Pack',subject:'Database Systems',type:'DOC',desc:'Practice questions covering all SQL clauses with answers and explanations.',hasQuiz:true},
+];
+const QUIZZES=[
+  {id:1,subject:'Programming Fundamentals',title:'Python Basics Quiz',questions:5,time:10},
+  {id:2,subject:'Database Systems',title:'SQL Mastery Quiz',questions:5,time:10},
+  {id:3,subject:'Web Development',title:'HTML & CSS Quiz',questions:5,time:10},
+  {id:4,subject:'Computer Networks',title:'Networking Fundamentals',questions:5,time:10},
+];
+const QUIZ_QUESTIONS={
+  1:[
+    {q:'Which keyword is used to define a function in Python?',opts:['func','def','function','lambda'],ans:1},
+    {q:'What does `len()` return for a string "hello"?',opts:['4','5','6','3'],ans:1},
+    {q:'Which of these is a valid Python list?',opts:['(1,2,3)','[1,2,3]','{1,2,3}','<1,2,3>'],ans:1},
+    {q:'What is the output of `2 ** 3` in Python?',opts:['6','8','9','5'],ans:1},
+    {q:'Which method adds an item to the end of a list?',opts:['add()','insert()','append()','push()'],ans:2},
+  ],
+  2:[
+    {q:'Which SQL clause filters rows after grouping?',opts:['WHERE','HAVING','FILTER','ORDER BY'],ans:1},
+    {q:'What does PRIMARY KEY enforce?',opts:['Uniqueness only','Not null only','Both uniqueness & not null','Foreign references'],ans:2},
+    {q:'Which JOIN returns all rows from both tables?',opts:['INNER JOIN','LEFT JOIN','RIGHT JOIN','FULL OUTER JOIN'],ans:3},
+    {q:'What does `SELECT COUNT(*) FROM students` return?',opts:['Sum of a column','Number of rows','Column names','Table size in bytes'],ans:1},
+    {q:'Which normal form eliminates transitive dependencies?',opts:['1NF','2NF','3NF','BCNF'],ans:2},
+  ],
+  3:[
+    {q:'Which HTML tag creates a hyperlink?',opts:['<link>','<a>','<href>','<url>'],ans:1},
+    {q:'Which CSS property controls text size?',opts:['font-style','text-size','font-size','text-scale'],ans:2},
+    {q:'What does the `class` attribute do in HTML?',opts:['Defines ID','Links CSS styles','Creates a function','Sets priority'],ans:1},
+    {q:'Which CSS value centers a block element horizontally?',opts:['align: center','margin: 0 auto','padding: center','float: center'],ans:1},
+    {q:'What is the correct HTML5 doctype?',opts:['<!DOCTYPE html5>','<!DOCTYPE HTML PUBLIC>','<!DOCTYPE html>','<html5>'],ans:2},
+  ],
+  4:[
+    {q:'How many layers does the OSI model have?',opts:['5','6','7','8'],ans:2},
+    {q:'Which protocol resolves IP to MAC address?',opts:['DNS','DHCP','ARP','ICMP'],ans:2},
+    {q:'What does IP stand for?',opts:['Internet Point','Internal Protocol','Internet Protocol','Interconnect Path'],ans:2},
+    {q:'Which layer handles routing in the OSI model?',opts:['Transport','Network','Data Link','Session'],ans:1},
+    {q:'What is the default port for HTTPS?',opts:['80','8080','443','22'],ans:2},
+  ],
+};
+let currentUser=null;let currentRole=null;let selectedRegRole='student';
+let currentQuiz=null;let currentQ=0;let answers=[];let timerInterval=null;let timeLeft=600;
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('page-'+p);
+  if(el){el.classList.add('active');}
+  window.scrollTo(0,0);
+  if(p==='videos')renderLectures();
+  if(p==='materials')renderMaterials();
+  if(p==='quizlist')renderQuizList();
+  if(p==='teacher-dash')renderTeacherOverview();
+}
+function goHome(){showPage('home');}
+function requireLogin(p){
+  if(!currentUser){toast('Please log in to access this section');showPage('auth');return;}
+  showPage(p);
+}
+function setAuthMode(mode,btn){
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('login-form').style.display=mode==='login'?'block':'none';
+  document.getElementById('register-form').style.display=mode==='register'?'block':'none';
+  document.getElementById('auth-title').textContent=mode==='login'?'Welcome Back':'Create Account';
+  document.getElementById('auth-sub').textContent=mode==='login'?'Sign in to your EduLearn account':'Join EduLearn today — it\'s free';
+}
+function selectRole(r){
+  selectedRegRole=r;
+  document.getElementById('role-student').classList.toggle('selected',r==='student');
+  document.getElementById('role-teacher').classList.toggle('selected',r==='teacher');
+}
+function fillDemo(role){
+  document.getElementById('login-email').value=role==='student'?'student@edulearn.pk':'teacher@edulearn.pk';
+  document.getElementById('login-pass').value='password123';
+}
+function doLogin(){
+  const email=document.getElementById('login-email').value;
+  const pass=document.getElementById('login-pass').value;
+  if(!email||!pass){toast('Please enter email and password');return;}
+  const role=email.includes('teacher')?'teacher':'student';
+  const name=role==='teacher'?'Prof. Nadia Iqbal':'Ahmed Khan';
+  loginUser(name,role);
+}
+function doRegister(){
+  const name=document.getElementById('reg-name').value;
+  const email=document.getElementById('reg-email').value;
+  const pass=document.getElementById('reg-pass').value;
+  if(!name||!email||!pass){toast('Please fill all fields');return;}
+  loginUser(name,selectedRegRole);
+}
+function loginUser(name,role){
+  currentUser=name;currentRole=role;
+  document.getElementById('nav-links-guest').style.display='none';
+  document.getElementById('nav-links-user').style.display='flex';
+  document.getElementById('nav-avatar').textContent=name[0].toUpperCase();
+  document.getElementById('nav-name').textContent=name.split(' ')[0];
+  toast('Welcome, '+name+'! 🎉');
+  if(role==='teacher'){
+    document.getElementById('t-name').textContent=name;
+    document.getElementById('t-avatar').textContent=name[0];
+    showPage('teacher-dash');
+    renderTeacherOverview();
+  } else {
+    document.getElementById('s-name').textContent=name;
+    document.getElementById('s-avatar').textContent=name[0];
+    document.getElementById('s-greeting-name').textContent=name.split(' ')[0];
+    showPage('student-dash');
+  }
+}
+function logout(){
+  currentUser=null;currentRole=null;
+  document.getElementById('nav-links-guest').style.display='flex';
+  document.getElementById('nav-links-user').style.display='none';
+  showPage('home');toast('You have been logged out.');
+}
+function renderLectures(){
+  const search=(document.getElementById('vid-search')||{}).value||'';
+  const filter=(document.getElementById('vid-filter')||{}).value||'';
+  const filtered=LECTURES.filter(l=>{
+    const ms=l.title.toLowerCase().includes(search.toLowerCase())||l.subject.toLowerCase().includes(search.toLowerCase());
+    const mf=!filter||l.subject===filter;
+    return ms&&mf;
+  });
+  document.getElementById('vid-count').textContent=filtered.length+' lecture'+(filtered.length!==1?'s':'');
+  document.getElementById('lectures-grid').innerHTML=filtered.map(l=>`
+    <div class="lecture-card">
+      <div class="lecture-thumb">
+        <div class="play-btn" onclick="showVideoModal(${l.id})">▶</div>
+      </div>
+      <div class="lecture-meta">
+        <div class="lecture-subj">${l.subject}</div>
+        <div class="lecture-title">${l.title}</div>
+        <div class="lecture-info">
+          <span>⏱ ${l.duration}</span>
+          <span>📅 ${l.date}</span>
+        </div>
+        <div class="lecture-teacher">
+          <div class="avatar-sm">${l.teacher[0]}</div>
+          <span>${l.teacher}</span>
+        </div>
+        <button class="watch-btn" onclick="showVideoModal(${l.id})">▶ Watch Lecture</button>
+      </div>
+    </div>
+  `).join('');
+}
+function filterLectures(){renderLectures();}
+function filterMaterials(){renderMaterials();}
+function renderMaterials(){
+  const search=(document.getElementById('mat-search')||{}).value||'';
+  const filter=(document.getElementById('mat-filter')||{}).value||'';
+  const filtered=MATERIALS.filter(m=>{
+    const ms=m.title.toLowerCase().includes(search.toLowerCase())||m.subject.toLowerCase().includes(search.toLowerCase());
+    const mf=!filter||m.subject===filter;
+    return ms&&mf;
+  });
+  document.getElementById('mat-count').textContent=filtered.length+' material'+(filtered.length!==1?'s':'');
+  document.getElementById('materials-grid').innerHTML=filtered.map(m=>`
+    <div class="material-card">
+      <div class="mat-header">
+        <div class="mat-icon ${m.type==='PDF'?'pdf':'doc'}">${m.type==='PDF'?'📄':'📝'}</div>
+        <div>
+          <div class="mat-title">${m.title}</div>
+          <div class="mat-subj">${m.subject}</div>
+        </div>
+      </div>
+      <div class="mat-desc">${m.desc}</div>
+      <div class="mat-footer">
+        <button class="dl-btn" onclick="toast('⬇ Downloading ${m.title}...')">⬇ Download ${m.type}</button>
+        ${m.hasQuiz?`<button class="quiz-link-btn" onclick="startQuizForSubject('${m.subject}')">📝 Take Quiz</button>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+function startQuizForSubject(subj){
+  const quiz=QUIZZES.find(q=>q.subject===subj);
+  if(quiz)startQuiz(quiz.id);
+  else{showPage('quizlist');}
+}
+function renderQuizList(){
+  document.getElementById('quizlist-cards').innerHTML=QUIZZES.map(q=>`
+    <div style="background:#fff;border-radius:12px;padding:24px;border:1px solid var(--border);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">${q.subject}</div>
+        <div style="font-size:17px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif">${q.title}</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">📋 ${q.questions} questions &nbsp;·&nbsp; ⏱ ${q.time} minutes &nbsp;·&nbsp; MCQ format</div>
+      </div>
+      <button onclick="startQuiz(${q.id})" style="background:var(--navy);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">Start Quiz →</button>
+    </div>
+  `).join('');
+}
+function startQuiz(qid){
+  if(!currentUser){toast('Please log in to take quizzes');showPage('auth');return;}
+  const quiz=QUIZZES.find(q=>q.id===qid);
+  currentQuiz=qid;currentQ=0;answers=new Array(5).fill(-1);timeLeft=quiz.time*60;
+  document.getElementById('quiz-subj-label').textContent=quiz.subject;
+  document.getElementById('quiz-title-header').textContent=quiz.title;
+  showPage('quiz');
+  renderQuestion();
+  startTimer();
+}
+function renderQuestion(){
+  const qs=QUIZ_QUESTIONS[currentQuiz];
+  if(currentQ>=qs.length){showResult();return;}
+  const q=qs[currentQ];
+  document.getElementById('quiz-progress-label').textContent='Question '+(currentQ+1)+' of '+qs.length;
+  const pct=((currentQ)/qs.length*100);
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="quiz-container">
+      <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
+      <div class="quiz-q-num">Question ${currentQ+1} of ${qs.length}</div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((opt,i)=>`
+          <div class="quiz-opt ${answers[currentQ]===i?'selected':''}" onclick="selectOpt(${i})" id="opt-${i}">
+            <div class="opt-letter">${String.fromCharCode(65+i)}</div>
+            <span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-nav">
+        <span style="font-size:13px;color:var(--muted)">${currentQ>0?'<button onclick="prevQ()" style="background:none;border:1px solid var(--border);padding:8px 16px;border-radius:6px;cursor:pointer;font-family:DM Sans,sans-serif;font-size:13px">← Previous</button>':''}</span>
+        <button class="quiz-next" onclick="nextQ()" ${answers[currentQ]===-1?'disabled':''} id="next-btn">
+          ${currentQ===qs.length-1?'Submit Quiz ✓':'Next Question →'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+function selectOpt(i){
+  answers[currentQ]=i;
+  document.querySelectorAll('.quiz-opt').forEach((el,idx)=>{
+    el.classList.toggle('selected',idx===i);
+  });
+  const nb=document.getElementById('next-btn');
+  if(nb)nb.disabled=false;
+}
+function nextQ(){if(answers[currentQ]===-1)return;currentQ++;renderQuestion();}
+function prevQ(){currentQ--;renderQuestion();}
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60);const s=timeLeft%60;
+    const el=document.getElementById('quiz-timer');
+    if(el)el.textContent=m+':'+(s<10?'0':'')+s;
+    if(timeLeft<=0){clearInterval(timerInterval);showResult();}
+  },1000);
+}
+function showResult(){
+  clearInterval(timerInterval);
+  const qs=QUIZ_QUESTIONS[currentQuiz];
+  let correct=0;
+  qs.forEach((q,i)=>{if(answers[i]===q.ans)correct++;});
+  const pct=Math.round((correct/qs.length)*100);
+  const msg=pct>=80?'Excellent Work! 🏆':pct>=60?'Good Job! 👍':'Keep Practicing! 📖';
+  if(currentUser&&currentRole==='student'){
+    document.getElementById('s-score').textContent=pct+'%';
+  }
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="quiz-container">
+      <div class="score-card">
+        <div class="score-ring">
+          <div class="score-pct">${pct}%</div>
+          <div class="score-lbl">Score</div>
+        </div>
+        <div class="score-msg">${msg}</div>
+        <div class="score-sub">You got <strong>${correct}</strong> out of <strong>${qs.length}</strong> questions correct.</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button onclick="showPage('quizlist')" style="background:var(--navy);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">← Back to Quizzes</button>
+          <button onclick="startQuiz(${currentQuiz})" style="background:#fff;color:var(--navy);border:1.5px solid var(--border);padding:11px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif">Retry Quiz ↺</button>
+        </div>
+        <div style="margin-top:24px;text-align:left">
+          ${qs.map((q,i)=>`
+            <div style="padding:12px;border-radius:8px;margin-bottom:8px;background:${answers[i]===q.ans?'#f0fdf4':'#fef2f2'};border:1px solid ${answers[i]===q.ans?'#bbf7d0':'#fecaca'}">
+              <div style="font-size:13px;font-weight:600;color:${answers[i]===q.ans?'#15803d':'#b91c1c'};margin-bottom:4px">Q${i+1}: ${answers[i]===q.ans?'✓ Correct':'✗ Incorrect'}</div>
+              <div style="font-size:13px;color:var(--text2)">${q.q}</div>
+              ${answers[i]!==q.ans?`<div style="font-size:12px;color:#15803d;margin-top:4px">Correct: ${q.opts[q.ans]}</div>`:''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function tDash(section,el){
+  if(el){document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));el.classList.add('active');}
+  const main=document.getElementById('teacher-main');
+  if(section==='overview')renderTeacherOverview();
+  else if(section==='upload-video')renderUploadVideo();
+  else if(section==='upload-material')renderUploadMaterial();
+  else if(section==='create-quiz')renderCreateQuiz();
+  else if(section==='manage')renderManage();
+}
+function renderTeacherOverview(){
+  const main=document.getElementById('teacher-main');
+  if(!main)return;
+  main.innerHTML=`
+    <div class="dash-greeting">
+      <h2>Teacher Dashboard 👨‍🏫</h2>
+      <p>Manage your content and track student engagement</p>
+    </div>
+    <div class="dash-stats">
+      <div class="dash-stat"><div class="dash-stat-icon">🎥</div><div class="dash-stat-val">6</div><div class="dash-stat-lbl">Your Lectures</div></div>
+      <div class="dash-stat"><div class="dash-stat-icon">📄</div><div class="dash-stat-val">6</div><div class="dash-stat-lbl">Materials Uploaded</div></div>
+      <div class="dash-stat"><div class="dash-stat-icon">📝</div><div class="dash-stat-val">4</div><div class="dash-stat-lbl">Quizzes Created</div></div>
+      <div class="dash-stat"><div class="dash-stat-icon">👥</div><div class="dash-stat-val">4,800+</div><div class="dash-stat-lbl">Total Students</div></div>
+    </div>
+    <div class="dash-section-title">Quick Actions</div>
+    <div class="recent-grid">
+      <div class="recent-card" onclick="tDash('upload-video',null)" style="cursor:pointer">
+        <div class="recent-card-top"><div class="recent-card-icon" style="background:#eff6ff">🎥</div><div><h4>Upload Lecture</h4><p>Add video content</p></div></div>
+        <div style="font-size:13px;color:var(--text2)">Upload a new video lecture or YouTube link for any subject.</div>
+      </div>
+      <div class="recent-card" onclick="tDash('create-quiz',null)" style="cursor:pointer">
+        <div class="recent-card-top"><div class="recent-card-icon" style="background:#f0fdf4">📝</div><div><h4>Create Quiz</h4><p>Add MCQ questions</p></div></div>
+        <div style="font-size:13px;color:var(--text2)">Design a new quiz with multiple choice questions and set answers.</div>
+      </div>
+      <div class="recent-card" onclick="tDash('manage',null)" style="cursor:pointer">
+        <div class="recent-card-top"><div class="recent-card-icon" style="background:#fffbeb">📋</div><div><h4>Manage Content</h4><p>Edit or delete uploads</p></div></div>
+        <div style="font-size:13px;color:var(--text2)">Edit, update, or remove your existing lectures and materials.</div>
+      </div>
+    </div>
+  `;
+}
+function renderUploadVideo(){
+  document.getElementById('teacher-main').innerHTML=`
+    <div class="dash-greeting"><h2>Upload Video Lecture</h2><p>Add a new lecture to the platform</p></div>
+    <div class="upload-form">
+      <div class="form-group"><label>Lecture Title</label><input type="text" placeholder="e.g. Introduction to Algorithms"></div>
+      <div class="form-group"><label>Subject</label><select><option>Select Subject</option><option>Programming Fundamentals</option><option>Database Systems</option><option>Web Development</option><option>Computer Networks</option><option>Cybersecurity</option><option>Artificial Intelligence</option></select></div>
+      <div class="form-group"><label>Description</label><input type="text" placeholder="Brief description of this lecture"></div>
+      <div style="margin-bottom:16px">
+        <label style="font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:8px">Upload Type</label>
+        <div class="upload-tabs">
+          <button class="upload-tab active" onclick="this.parentElement.querySelectorAll('.upload-tab').forEach(b=>b.classList.remove('active'));this.classList.add('active')">📁 Upload File</button>
+          <button class="upload-tab" onclick="this.parentElement.querySelectorAll('.upload-tab').forEach(b=>b.classList.remove('active'));this.classList.add('active')">🔗 YouTube Link</button>
+        </div>
+      </div>
+      <div class="file-drop" onclick="toast('📁 File picker would open here')">
+        <div class="file-drop-icon">🎬</div>
+        <p>Click to upload video file</p>
+        <span>Supported: MP4, MOV, AVI · Max 2GB</span>
+      </div>
+      <button class="submit-btn" style="margin-top:20px" onclick="toast('✅ Lecture uploaded successfully!')">Upload Lecture →</button>
+    </div>
+  `;
+}
+function renderUploadMaterial(){
+  document.getElementById('teacher-main').innerHTML=`
+    <div class="dash-greeting"><h2>Upload Study Material</h2><p>Share notes and documents with students</p></div>
+    <div class="upload-form">
+      <div class="form-group"><label>Material Title</label><input type="text" placeholder="e.g. SQL Reference Guide"></div>
+      <div class="form-group"><label>Subject</label><select><option>Select Subject</option><option>Programming Fundamentals</option><option>Database Systems</option><option>Web Development</option><option>Computer Networks</option></select></div>
+      <div class="form-group"><label>Description</label><input type="text" placeholder="What does this material cover?"></div>
+      <div class="file-drop" style="margin-top:8px" onclick="toast('📁 File picker would open here')">
+        <div class="file-drop-icon">📄</div>
+        <p>Click to upload document</p>
+        <span>Supported: PDF, DOC, DOCX, PPT · Max 50MB</span>
+      </div>
+      <div style="margin-top:16px;display:flex;align-items:center;gap:8px">
+        <input type="checkbox" id="has-quiz" style="width:auto">
+        <label for="has-quiz" style="font-size:14px;color:var(--text);font-weight:400">This material has a corresponding quiz</label>
+      </div>
+      <button class="submit-btn" style="margin-top:20px" onclick="toast('✅ Study material uploaded successfully!')">Upload Material →</button>
+    </div>
+  `;
+}
+function renderCreateQuiz(){
+  document.getElementById('teacher-main').innerHTML=`
+    <div class="dash-greeting"><h2>Create Quiz</h2><p>Design a new MCQ assessment</p></div>
+    <div class="upload-form" style="max-width:640px">
+      <div class="form-group"><label>Quiz Title</label><input type="text" placeholder="e.g. Mid-Term Assessment"></div>
+      <div class="form-group"><label>Subject</label><select><option>Select Subject</option><option>Programming Fundamentals</option><option>Database Systems</option><option>Web Development</option><option>Computer Networks</option></select></div>
+      <div class="form-group"><label>Time Limit (minutes)</label><input type="number" placeholder="10" min="1" max="120"></div>
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:12px">Question 1</div>
+        <div class="form-group"><label>Question</label><input type="text" placeholder="Enter your question here..."></div>
+        <div class="form-group"><label>Option A</label><input type="text" placeholder="First option"></div>
+        <div class="form-group"><label>Option B</label><input type="text" placeholder="Second option"></div>
+        <div class="form-group"><label>Option C</label><input type="text" placeholder="Third option"></div>
+        <div class="form-group"><label>Option D</label><input type="text" placeholder="Fourth option"></div>
+        <div class="form-group"><label>Correct Answer</label><select><option>Select correct option</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button onclick="toast('➕ New question added')" style="background:#fff;border:1.5px solid var(--border);color:var(--text2);padding:10px 18px;border-radius:8px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif">+ Add Another Question</button>
+        <button class="submit-btn" style="flex:1;margin-top:0" onclick="toast('✅ Quiz created and published!')">Publish Quiz →</button>
+      </div>
+    </div>
+  `;
+}
+function renderManage(){
+  document.getElementById('teacher-main').innerHTML=`
+    <div class="dash-greeting"><h2>Manage Content</h2><p>Edit or remove your uploaded content</p></div>
+    <div style="background:#fff;border-radius:12px;padding:20px;border:1px solid var(--border);margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px">Your Lectures</div>
+      ${LECTURES.slice(0,3).map(l=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--navy)">${l.title}</div>
+            <div style="font-size:12px;color:var(--muted)">${l.subject} · ${l.date}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0">
+            <button onclick="toast('✏️ Edit dialog would open')" style="background:#fff;border:1px solid var(--border);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text2)">✏️ Edit</button>
+            <button onclick="toast('🗑 Lecture deleted')" style="background:#fef2f2;border:1px solid #fecaca;padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:#b91c1c">🗑 Delete</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:20px;border:1px solid var(--border)">
+      <div style="font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px">Your Quizzes</div>
+      ${QUIZZES.slice(0,3).map(q=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--navy)">${q.title}</div>
+            <div style="font-size:12px;color:var(--muted)">${q.subject} · ${q.questions} questions</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0">
+            <button onclick="toast('✏️ Edit dialog would open')" style="background:#fff;border:1px solid var(--border);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text2)">✏️ Edit</button>
+            <button onclick="toast('🗑 Quiz deleted')" style="background:#fef2f2;border:1px solid #fecaca;padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:#b91c1c">🗑 Delete</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function showVideoModal(id){
+  if(!currentUser&&id!=='intro'){toast('Please log in to watch lectures');showPage('auth');return;}
+  if(id==='intro'){
+    document.getElementById('modal-title').textContent='EduLearn Platform Introduction';
+    document.getElementById('modal-teacher').textContent='EduLearn Team';
+    document.getElementById('modal-date').textContent='May 2026';
+    document.getElementById('modal-subj').textContent='Welcome';
+    document.getElementById('modal-desc').textContent='Get a quick tour of EduLearn — how to access lectures, study materials, quizzes and dashboards.';
+  } else {
+    const l=LECTURES.find(x=>x.id===id);
+    if(!l)return;
+    document.getElementById('modal-title').textContent=l.title;
+    document.getElementById('modal-teacher').textContent='By '+l.teacher;
+    document.getElementById('modal-date').textContent=l.date+' · '+l.duration;
+    document.getElementById('modal-subj').textContent=l.subject;
+    document.getElementById('modal-desc').textContent=l.desc;
+  }
+  document.getElementById('video-modal').style.display='block';
+}
+function closeVideoModal(){document.getElementById('video-modal').style.display='none';}
+function closeModal(e){if(e.target===e.currentTarget)closeVideoModal();}
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),3000);
+}
+function sDash(s){}
+renderLectures();renderMaterials();renderQuizList();
+</script>
